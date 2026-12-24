@@ -1,0 +1,7 @@
+export const validate = (schema) => (req, res, next) => {
+  const r = schema.safeParse(req.body);
+  if (!r.success) return res.status(400).json({ message: "Invalid data", errors: r.error.flatten().fieldErrors });
+  req.body = r.data;
+  next();
+};
+export const wrap = (fn) => (req, res, next) => fn(req, res, next).catch(next);

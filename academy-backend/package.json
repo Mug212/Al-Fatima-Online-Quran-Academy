@@ -1,0 +1,11 @@
+{
+  "name": "al-fatima-academy-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": { "dev": "node --watch src/server.js", "start": "node src/server.js", "seed": "node scripts/seed.js", "demo": "node scripts/demo.js" },
+  "dependencies": {
+    "bcryptjs": "^2.4.3", "cors": "^2.8.5", "dotenv": "^16.4.5", "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0", "helmet": "^7.1.0", "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.5.0", "multer": "^2.0.1", "nodemailer": "^6.9.14", "pdfkit": "^0.15.0", "web-push": "^3.6.7", "razorpay": "^2.9.4", "zod": "^3.23.8"
+  }
+}
