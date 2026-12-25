@@ -1,4 +1,7 @@
 import "dotenv/config";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -24,7 +27,20 @@ import { sign, safeEq } from "./utils/razorpay.js";
 import { markPaid } from "./utils/payments.js";
 
 const app = express();
-app.use(helmet());
+// The site's own scripts plus Razorpay checkout and Google Fonts, which the React app loads
+app.use(helmet({
+  contentSecurityPolicy: {
+    directives: {
+      "script-src": ["'self'", "https://checkout.razorpay.com"],
+      "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+      "font-src": ["'self'", "data:", "https://fonts.gstatic.com"],
+      "frame-src": ["'self'", "https://api.razorpay.com", "https://checkout.razorpay.com"],
+      "connect-src": ["'self'", "https://api.razorpay.com", "https://lumberjack.razorpay.com"],
+      "img-src": ["'self'", "data:", "blob:", "https:"],
+      "media-src": ["'self'", "blob:"],
+    },
+  },
+}));
 app.use(cors({ origin: process.env.CLIENT_URL }));
 // Razorpay webhook: marks the fee paid even if the student closes the tab after paying.
 app.post("/api/webhooks/razorpay", express.raw({ type: "application/json" }), async (req, res) => {
@@ -59,6 +75,14 @@ app.use("/api/hifz", hifz);
 app.use("/api/reports", reports);
 app.use("/api/quizzes", quizzes);
 app.use("/api/push", push);
+
+// In production (for example on Render) the built React app is served from here too,
+// so the site and the API share one URL. Locally the Vite dev server serves it instead.
+const frontendDist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../academy-frontend/dist");
+if (fs.existsSync(frontendDist)) {
+  app.use(express.static(frontendDist));
+  app.get(/^(?!\/api(\/|$)).*/, (_q, r) => r.sendFile(path.join(frontendDist, "index.html")));
+}
 
 app.use((_q, r) => r.status(404).json({ message: "Not found." }));
 app.use((err, _q, res, _n) => {

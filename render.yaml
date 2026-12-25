@@ -1,0 +1,29 @@
+# One-click deploy on Render's free plan: Render dashboard > New > Blueprint > pick this repo.
+# One web service builds the React app and serves it from the Express API, so there is one URL.
+# Render asks for MONGO_URI (free MongoDB Atlas cluster), the admin login and the demo login.
+# Each start adds the courses, the admin and the demo data if they are missing.
+# Uploaded recordings are kept on the free instance's temporary disk and reset on restart.
+services:
+  - type: web
+    name: al-fatima-academy
+    runtime: node
+    plan: free
+    rootDir: academy-backend
+    buildCommand: npm ci && cd ../academy-frontend && npm ci && npm run build
+    startCommand: npm run seed && (npm run demo || true) && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DEMO_EMAIL
+        sync: false
+      - key: DEMO_PASSWORD
+        sync: false
