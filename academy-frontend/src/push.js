@@ -17,3 +17,11 @@ export async function enablePush() {
   const sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: toU8(publicKey) });
   await api("/push/subscribe", { method: "POST", body: sub.toJSON() });
 }
+
+export async function disablePush() {
+  const reg = await navigator.serviceWorker.ready;
+  const sub = await reg.pushManager.getSubscription();
+  if (!sub) return;
+  await sub.unsubscribe();
+  await api("/push/subscribe?endpoint=" + encodeURIComponent(sub.endpoint), { method: "DELETE" });
+}

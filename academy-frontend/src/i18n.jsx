@@ -28,7 +28,7 @@ const D = {
     signIn: "Sign in", email: "Email", password: "Password", signingIn: "Signing in…", back: "Back to website", keep: "Keep me signed in on this device",
     admin: "Admin", teacher: "Teacher", student: "Student", parent: "Parent", overview: "Overview", people: "People", batches: "Batches", fees: "Fees",
     admissions: "Admissions", recordings: "Recordings", attendance: "Attendance", progress: "Progress", homework: "Homework", daily: "Daily log",
-    quizzes: "Quizzes", myLearning: "My learning", myChildren: "My children", logout: "Log out", notify: "Turn on notifications",
+    quizzes: "Quizzes", myLearning: "My learning", myChildren: "My children", logout: "Log out", notify: "Turn on notifications", notifyOn: "Notifications on (tap to turn off)", notifyBlocked: "Notifications blocked in browser settings",
   },
   ur: {
     nCourses: "کورسز", nWhy: "ہمارا انتخاب کیوں", nHow: "داخلہ کیسے لیں", nFaq: "سوالات", login: "لاگ اِن", apply: "داخلہ",
@@ -57,7 +57,7 @@ const D = {
     signIn: "لاگ اِن", email: "ای میل", password: "پاس ورڈ", signingIn: "لاگ اِن ہو رہا ہے…", back: "ویب سائٹ پر واپس", keep: "اس ڈیوائس پر لاگ اِن رکھیں",
     admin: "ایڈمن", teacher: "استاد", student: "طالب علم", parent: "والدین", overview: "جائزہ", people: "افراد", batches: "بیچز", fees: "فیس",
     admissions: "داخلے", recordings: "ریکارڈنگز", attendance: "حاضری", progress: "پیش رفت", homework: "ہوم ورک", daily: "روزانہ ریکارڈ",
-    quizzes: "کوئز", myLearning: "میری پڑھائی", myChildren: "میرے بچے", logout: "لاگ آؤٹ", notify: "اطلاعات آن کریں",
+    quizzes: "کوئز", myLearning: "میری پڑھائی", myChildren: "میرے بچے", logout: "لاگ آؤٹ", notify: "اطلاعات آن کریں", notifyOn: "اطلاعات چالو (بند کرنے کے لیے دبائیں)", notifyBlocked: "براؤزر کے سیٹنگز میں اطلاعات بند ہیں",
   },
   hi: {
     nCourses: "कोर्स", nWhy: "हमें क्यों चुनें", nHow: "कैसे जुड़ें", nFaq: "सवाल", login: "लॉग इन", apply: "दाखिला",
@@ -86,7 +86,7 @@ const D = {
     signIn: "लॉग इन", email: "ईमेल", password: "पासवर्ड", signingIn: "लॉग इन हो रहा है…", back: "वेबसाइट पर वापस", keep: "इस डिवाइस पर साइन इन रखें",
     admin: "एडमिन", teacher: "शिक्षक", student: "विद्यार्थी", parent: "अभिभावक", overview: "अवलोकन", people: "लोग", batches: "बैच", fees: "फ़ीस",
     admissions: "दाखिले", recordings: "रिकॉर्डिंग", attendance: "उपस्थिति", progress: "प्रगति", homework: "होमवर्क", daily: "दैनिक रिकॉर्ड",
-    quizzes: "क्विज़", myLearning: "मेरी पढ़ाई", myChildren: "मेरे बच्चे", logout: "लॉग आउट", notify: "सूचनाएँ चालू करें",
+    quizzes: "क्विज़", myLearning: "मेरी पढ़ाई", myChildren: "मेरे बच्चे", logout: "लॉग आउट", notify: "सूचनाएँ चालू करें", notifyOn: "सूचनाएँ चालू (बंद करने के लिए टैप करें)", notifyBlocked: "ब्राउज़र के सेटिंग्स में सूचनाएँ बंद हैं",
   },
 };
 

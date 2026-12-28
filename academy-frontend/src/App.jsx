@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Routes, Route, Navigate, NavLink, Outlet } from "react-router-dom";
 import { useAuth } from "./auth.jsx";
 import { useT, LangSwitch } from "./i18n.jsx";
-import { enablePush, pushSupported } from "./push.js";
+import { NotifyButton } from "./notify.jsx";
 import Home from "./pages/Home.jsx";
 import Login from "./pages/Login.jsx";
 import { Overview, People, Batches, Fees, Admissions } from "./pages/admin.jsx";
@@ -24,10 +24,8 @@ const NAV = {
 function Shell({ role }) {
   const { user, logout } = useAuth();
   const { t } = useT();
-  const [note, setNote] = useState("");
   const [menu, setMenu] = useState(false);
   const close = () => setMenu(false);
-  const canAsk = pushSupported() && Notification.permission === "default";
   return (
     <div className="dash">
       <button className="dash-burger" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu((v) => !v)}><span /><span /><span /></button>
@@ -36,8 +34,7 @@ function Shell({ role }) {
         {NAV[role].map(([p, k]) => <NavLink key={p} end to={p ? `/${role}/${p}` : `/${role}`} className="tab" onClick={close}>{t(k)}</NavLink>)}
         <span className="grow" />
         <LangSwitch />
-        {canAsk && <button className="tab" onClick={() => enablePush().then(() => setNote("✓")).catch((e) => setNote(e.message))}>{t("notify")}</button>}
-        {note && <small className="who">{note}</small>}
+        <NotifyButton />
         <small className="who">{user.name}</small>
         <button className="tab" onClick={() => { close(); logout(); }}>{t("logout")}</button>
       </aside>
