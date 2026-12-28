@@ -25,20 +25,24 @@ function Shell({ role }) {
   const { user, logout } = useAuth();
   const { t } = useT();
   const [note, setNote] = useState("");
+  const [menu, setMenu] = useState(false);
+  const close = () => setMenu(false);
   const canAsk = pushSupported() && Notification.permission === "default";
   return (
     <div className="dash">
-      <aside className="side">
+      <button className="dash-burger" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu((v) => !v)}><span /><span /><span /></button>
+      <aside className={`side ${menu ? "open" : ""}`}>
         <h3>{t(role)}</h3>
-        {NAV[role].map(([p, k]) => <NavLink key={p} end to={p ? `/${role}/${p}` : `/${role}`} className="tab">{t(k)}</NavLink>)}
+        {NAV[role].map(([p, k]) => <NavLink key={p} end to={p ? `/${role}/${p}` : `/${role}`} className="tab" onClick={close}>{t(k)}</NavLink>)}
         <span className="grow" />
         <LangSwitch />
         {canAsk && <button className="tab" onClick={() => enablePush().then(() => setNote("✓")).catch((e) => setNote(e.message))}>{t("notify")}</button>}
         {note && <small className="who">{note}</small>}
         <small className="who">{user.name}</small>
-        <button className="tab" onClick={logout}>{t("logout")}</button>
+        <button className="tab" onClick={() => { close(); logout(); }}>{t("logout")}</button>
       </aside>
       <main className="main"><Outlet /></main>
+      {menu && <div className="dash-overlay" onClick={close} />}
     </div>
   );
 }
