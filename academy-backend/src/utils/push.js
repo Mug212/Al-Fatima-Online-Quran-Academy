@@ -1,8 +1,11 @@
 import webpush from "web-push";
 import PushSub from "../models/PushSub.js";
 
-const on = !!(process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY);
-if (on) webpush.setVapidDetails(process.env.VAPID_SUBJECT || "mailto:admin@example.com", process.env.VAPID_PUBLIC_KEY, process.env.VAPID_PRIVATE_KEY);
+let on = !!(process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY);
+if (on) {
+  try { webpush.setVapidDetails(process.env.VAPID_SUBJECT || "mailto:admin@example.com", process.env.VAPID_PUBLIC_KEY, process.env.VAPID_PRIVATE_KEY); }
+  catch (e) { console.error("VAPID keys invalid, push disabled:", e.message); on = false; }
+}
 export const pushEnabled = () => on;
 
 // Sends a phone/browser notification to the given user ids. Silently does nothing if VAPID keys are not set.
