@@ -42,7 +42,7 @@ export default function Home() {
   return (
     <div className="lp">
       <header className="lp-nav">
-        <a className="lp-logo" href="#top" onClick={() => setMenu(false)}><span>ف</span><b>Al Fatima Academy</b></a>
+        <a className="lp-logo" href="#top" onClick={() => setMenu(false)}><img className="lp-logo-img" src="/logo.png" alt="" /><b>Al Fatima Academy</b></a>
         <nav className={menu ? "open" : ""} onClick={() => setMenu(false)}>
           <a href="#courses">{t("nCourses")}</a><a href="#why">{t("nWhy")}</a><a href="#how">{t("nHow")}</a><a href="#faq">{t("nFaq")}</a>
           <Link className="lp-mob-login" to="/login">{t("login")}</Link>

@@ -30,6 +30,7 @@ function Shell({ role }) {
     <div className="dash">
       <button className="dash-burger" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu((v) => !v)}><span /><span /><span /></button>
       <aside className={`side ${menu ? "open" : ""}`}>
+        <img className="side-logo" src="/logo.png" alt="Al Fatima Online Quran Academy" />
         <h3>{t(role)}</h3>
         {NAV[role].map(([p, k]) => <NavLink key={p} end to={p ? `/${role}/${p}` : `/${role}`} className="tab" onClick={close}>{t(k)}</NavLink>)}
         <span className="grow" />
