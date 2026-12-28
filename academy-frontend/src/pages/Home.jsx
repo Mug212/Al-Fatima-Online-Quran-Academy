@@ -62,7 +62,7 @@ export default function Home() {
             <h1>{t("h1a")} <em>{t("h1b")}</em></h1>
             <p>{t("heroP")}</p>
             <div className="lp-cta"><a className="btn" href="#join">{t("cta1")}</a><a className="lp-line" href="#courses">{t("cta2")}</a></div>
-            <ul className="lp-trust"><li>{t("t1")}</li><li>{t("t2")}</li><li>{t("tFrom")} {inr(Math.min(...list.map((c) => c.monthlyFee)))} {t("perMonth")}</li></ul>
+            <ul className="lp-trust"><li>{t("t1")}</li><li>{t("t2")}</li><li>{t("tFrom")} <bdi dir="ltr">{inr(Math.min(...list.map((c) => c.monthlyFee)))}</bdi> {t("perMonth")}</li></ul>
           </div>
           <div className="lp-live rv" aria-hidden="true">
             <div className="lp-live-top"><span className="dot" />{t("liveClass")}<small>Quran with Tajweed</small></div>
@@ -79,7 +79,7 @@ export default function Home() {
           {list.map((c, i) => (
             <article className={`lp-card rv ${c.mode === "one-to-one" ? "feat" : ""}`} key={c._id} style={{ transitionDelay: `${i * 80}ms` }}>
               <small>{c.mode === "one-to-one" ? t("one") : t("group")}</small>
-              <h3>{c.title}</h3><p>{c.description}</p>
+              <h3 dir="auto">{c.title}</h3><p dir="auto">{c.description}</p>
               <div className="lp-price"><b>{inr(c.monthlyFee)}</b><span>{t("perMonth")}</span></div>
               <a className="btn" href="#join" onClick={() => setF((x) => ({ ...x, course: c.title }))}>{t("choose")}</a>
             </article>

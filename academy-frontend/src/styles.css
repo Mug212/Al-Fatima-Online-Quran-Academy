@@ -158,14 +158,14 @@ tbody tr:hover{background:color-mix(in srgb,var(--gold) 7%,transparent)}.next{ba
 
 /* ===== RTL (Urdu) layout ===== */
 [dir=rtl] body{text-align:right}
-[dir=rtl] .lp-nav nav a,[dir=rtl] .lp-foot,[dir=rtl] .lp-hero p,[dir=rtl] .lp-card p,[dir=rtl] .lp-feat p,[dir=rtl] .lp-steps p,[dir=rtl] .lp-faq p,[dir=rtl] .lp-join p,[dir=rtl] .lp-form p,[dir=rtl] .fee span,[dir=rtl] .note,[dir=rtl] label,[dir=rtl] .stat small,[dir=rtl] .next p{text-align:right}
+[dir=rtl] .lp-nav nav a,[dir=rtl] .lp-foot,[dir=rtl] .lp-hero p,[dir=rtl] .lp-card h3,[dir=rtl] .lp-card p,[dir=rtl] .lp-feat p,[dir=rtl] .lp-steps p,[dir=rtl] .lp-faq p,[dir=rtl] .lp-join p,[dir=rtl] .lp-form p,[dir=rtl] .fee span,[dir=rtl] .note,[dir=rtl] label,[dir=rtl] .stat small,[dir=rtl] .next p{text-align:right}
 [dir=rtl] .lp-hero-in,[dir=rtl] .lp-join-in,[dir=rtl] .lp-cards,[dir=rtl] .lp-grid,[dir=rtl] .lp-steps,[dir=rtl] .two2,[dir=rtl] .two,[dir=rtl] .adm,[dir=rtl] .grid,[dir=rtl] .stats{word-spacing:.05em}
 [dir=rtl] .lp-join-in > div,[dir=rtl] .lp-hero-in > div{min-width:0}
 [dir=rtl] .lp-cta,[dir=rtl] .lp-trust,[dir=rtl] .lp-chips,[dir=rtl] .lp-live-top,[dir=rtl] .acts,[dir=rtl] .rowcard{justify-content:flex-start}
 [dir=rtl] .fee{grid-template-columns:1fr auto}
 [dir=rtl] .fee strong{grid-column:1;grid-row:1}
 [dir=rtl] .lp-steps li{border-left:0;border-right:3px solid var(--gold);border-radius:14px 0 0 14px}
-[dir=rtl] .lp-faq summary{justify-content:flex-start}
+[dir=rtl] .lp-faq summary{justify-content:space-between}
 [dir=rtl] .lp-faq summary::after{order:2}
 [dir=rtl] .side{margin-left:0}
 [dir=rtl] .main{margin:0}
@@ -190,3 +190,10 @@ tbody tr:hover{background:color-mix(in srgb,var(--gold) 7%,transparent)}.next{ba
 .lp-form,.lp-card,.lp-feat{min-width:0;max-width:100%}
 .lp-chips{flex-wrap:wrap}
 .lp-wave{flex-wrap:nowrap;overflow:hidden}
+
+/* ===== Form fields must shrink to their container =====
+   Browsers size inputs from the font: the Urdu font makes a default input ~400px wide,
+   which pushed the whole page sideways on phones. */
+input,select,textarea{min-width:0;max-width:100%}
+label,.lp-form,.login,.qbox{grid-template-columns:minmax(0,1fr)}
+label:not(.chk)>input:not(.sm),label:not(.chk)>select{width:100%}
