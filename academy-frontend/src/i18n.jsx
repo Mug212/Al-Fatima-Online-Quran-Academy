@@ -98,11 +98,15 @@ export const savedLang = () => {
   return D[l] ? l : "en";
 };
 
+export const applyLang = (lang) => {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ur" ? "rtl" : "ltr";
+};
+
 export function LangProvider({ children }) {
   const [lang, setLang] = useState(savedLang);
   useEffect(() => {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "ur" ? "rtl" : "ltr";
+    applyLang(lang);
     localStorage.setItem("lang", lang);
   }, [lang]);
   const t = useCallback((k) => D[lang][k] ?? D.en[k] ?? k, [lang]);

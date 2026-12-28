@@ -3,7 +3,7 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App.jsx";
 import { AuthProvider } from "./auth.jsx";
-import { LangProvider, savedLang } from "./i18n.jsx";
+import { LangProvider, applyLang, savedLang } from "./i18n.jsx";
 import "@fontsource/amiri/400.css";
 import "@fontsource/amiri/700.css";
 import "@fontsource-variable/plus-jakarta-sans/wght.css";
@@ -22,6 +22,7 @@ window.addEventListener("vite:preloadError", (e) => {
   e.preventDefault(); location.reload();
 });
 
+applyLang(savedLang()); // before the first paint, so Urdu does not start left-to-right and then flip
 const root = document.getElementById("root");
 const app = <BrowserRouter><LangProvider><AuthProvider><App /></AuthProvider></LangProvider></BrowserRouter>;
 // The built home page already contains the English content (see scripts/prerender.mjs);
