@@ -16,6 +16,7 @@ export default function Home() {
   const [courses] = useLoad("/courses");
   const list = courses?.length ? courses : FALLBACK;
   const [f, setF] = useState({ studentName: "", age: "", course: "Tajweed Course", phone: "", trialDate: "", trialTime: "" });
+  const [menu, setMenu] = useState(false);
   const [trial, setTrial] = useState(false);
   const [sent, setSent] = useState(false);
   const [err, setErr] = useState("");
@@ -41,9 +42,17 @@ export default function Home() {
   return (
     <div className="lp">
       <header className="lp-nav">
-        <a className="lp-logo" href="#top"><span>ف</span>Al Fatima Academy</a>
-        <nav><a href="#courses">{t("nCourses")}</a><a href="#why">{t("nWhy")}</a><a href="#how">{t("nHow")}</a><a href="#faq">{t("nFaq")}</a></nav>
-        <div><LangSwitch /><Link className="lp-ghost" to="/login">{t("login")}</Link><a className="btn" href="#join">{t("apply")}</a></div>
+        <a className="lp-logo" href="#top" onClick={() => setMenu(false)}><span>ف</span><b>Al Fatima Academy</b></a>
+        <nav className={menu ? "open" : ""} onClick={() => setMenu(false)}>
+          <a href="#courses">{t("nCourses")}</a><a href="#why">{t("nWhy")}</a><a href="#how">{t("nHow")}</a><a href="#faq">{t("nFaq")}</a>
+          <Link className="lp-mob-login" to="/login">{t("login")}</Link>
+        </nav>
+        <div>
+          <LangSwitch />
+          <Link className="lp-ghost" to="/login">{t("login")}</Link>
+          <a className="btn" href="#join">{t("apply")}</a>
+          <button className="lp-burger" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu((v) => !v)}><span /><span /><span /></button>
+        </div>
       </header>
 
       <section className="lp-hero" id="top">
