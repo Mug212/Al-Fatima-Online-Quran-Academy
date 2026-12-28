@@ -153,3 +153,24 @@ tbody tr:hover{background:color-mix(in srgb,var(--gold) 7%,transparent)}.next{ba
   .side h3,.who{display:block}
   .main{padding-top:14px}
 }
+
+/* ===== RTL (Urdu) layout ===== */
+[dir=rtl] body{text-align:right}
+[dir=rtl] .lp-nav nav a,[dir=rtl] .lp-foot,[dir=rtl] .lp-hero p,[dir=rtl] .lp-card p,[dir=rtl] .lp-feat p,[dir=rtl] .lp-steps p,[dir=rtl] .lp-faq p,[dir=rtl] .lp-join p,[dir=rtl] .lp-form p,[dir=rtl] .fee span,[dir=rtl] .note,[dir=rtl] label,[dir=rtl] .stat small,[dir=rtl] .next p{text-align:right}
+[dir=rtl] .lp-hero-in,[dir=rtl] .lp-join-in,[dir=rtl] .lp-cards,[dir=rtl] .lp-grid,[dir=rtl] .lp-steps,[dir=rtl] .two2,[dir=rtl] .two,[dir=rtl] .adm,[dir=rtl] .grid,[dir=rtl] .stats{word-spacing:.05em}
+[dir=rtl] .lp-join-in > div,[dir=rtl] .lp-hero-in > div{min-width:0}
+[dir=rtl] .lp-cta,[dir=rtl] .lp-trust,[dir=rtl] .lp-chips,[dir=rtl] .lp-live-top,[dir=rtl] .acts,[dir=rtl] .rowcard{justify-content:flex-start}
+[dir=rtl] .fee{grid-template-columns:1fr auto}
+[dir=rtl] .fee strong{grid-column:1;grid-row:1}
+[dir=rtl] .lp-steps li{border-left:0;border-right:3px solid var(--gold);border-radius:14px 0 0 14px}
+[dir=rtl] .lp-faq summary{justify-content:flex-start}
+[dir=rtl] .lp-faq summary::after{order:2}
+[dir=rtl] .side{margin-left:0}
+[dir=rtl] .main{margin:0}
+/* mobile drawer sits on the right in RTL */
+@media(max-width:720px){
+  [dir=rtl] .side{left:auto;right:0;transform:translateX(100%);box-shadow:-6px 0 24px #0008}
+  [dir=rtl] .side.open{transform:translateX(0)}
+  [dir=rtl] .dash-burger{left:10px;right:auto}
+}
+@media(prefers-color-scheme:dark){[dir=rtl] .lp-steps li{border-color:#e0b556}}
