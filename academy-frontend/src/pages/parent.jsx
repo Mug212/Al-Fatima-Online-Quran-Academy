@@ -13,12 +13,12 @@ export default function ParentHome() {
   if (!kids) return <p>Loading…</p>;
   return (
     <>
-      <h2>My children</h2>
+      <h1>My children</h1>
       {kids.length === 0 && <p className="note">No children are linked to this account yet. Please contact the academy.</p>}
       {msg && <p className="note">{msg}</p>}{rm && <p className="err">{rm}</p>}
       {kids.map((k) => (
         <div className="card" key={k.id}>
-          <h3>{k.name}</h3>
+          <h2>{k.name}</h2>
           <p className="note">{k.course?.title}{k.batch ? ` · ${k.batch.name}, ${k.batch.startTime}` : ""}</p>
           <Bar pct={(k.currentPara / 30) * 100} />
           <p className="note">Para {k.currentPara} of 30 · Tajweed level {k.tajweedLevel} · Attendance {k.attendance.present} of {k.attendance.total}</p>

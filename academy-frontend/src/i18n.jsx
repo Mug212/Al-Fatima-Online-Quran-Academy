@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useState } from "rea
 
 const D = {
   en: {
-    nCourses: "Courses", nWhy: "Why us", nHow: "How to join", nFaq: "FAQ", login: "Log in", apply: "Apply",
+    nCourses: "Courses", nWhy: "Why us", nHow: "How to join", nFaq: "FAQ", login: "Log in", portal: "My portal", apply: "Apply",
     tag: "Admissions open", h1a: "Recite the Quran with confidence,", h1b: "from home",
     heroP: "Live online classes with an experienced female teacher for ladies, girls and children. Small groups, correct Tajweed, and real feedback on your recitation.",
     cta1: "Apply for admission", cta2: "See courses and fees", t1: "Female teacher", t2: "5 days a week", tFrom: "From", perMonth: "/ month", liveClass: "Live class",
@@ -31,7 +31,7 @@ const D = {
     quizzes: "Quizzes", myLearning: "My learning", myChildren: "My children", logout: "Log out", notify: "Turn on notifications", notifyOn: "Notifications on (tap to turn off)", notifyBlocked: "Notifications blocked in browser settings",
   },
   ur: {
-    nCourses: "کورسز", nWhy: "ہمارا انتخاب کیوں", nHow: "داخلہ کیسے لیں", nFaq: "سوالات", login: "لاگ اِن", apply: "داخلہ",
+    nCourses: "کورسز", nWhy: "ہمارا انتخاب کیوں", nHow: "داخلہ کیسے لیں", nFaq: "سوالات", login: "لاگ اِن", portal: "میرا پورٹل", apply: "داخلہ",
     tag: "داخلے جاری ہیں", h1a: "اعتماد کے ساتھ قرآن پڑھیں،", h1b: "اپنے گھر سے",
     heroP: "خواتین، بچیوں اور بچوں کے لیے تجربہ کار معلمہ کے ساتھ لائیو آن لائن کلاسز۔ چھوٹے گروپ، درست تجوید، اور آپ کی تلاوت پر حقیقی رہنمائی۔",
     cta1: "داخلے کے لیے درخواست دیں", cta2: "کورسز اور فیس دیکھیں", t1: "خاتون معلمہ", t2: "ہفتے میں 5 دن", tFrom: "شروع", perMonth: "/ ماہانہ", liveClass: "لائیو کلاس",
@@ -60,7 +60,7 @@ const D = {
     quizzes: "کوئز", myLearning: "میری پڑھائی", myChildren: "میرے بچے", logout: "لاگ آؤٹ", notify: "اطلاعات آن کریں", notifyOn: "اطلاعات چالو (بند کرنے کے لیے دبائیں)", notifyBlocked: "براؤزر کے سیٹنگز میں اطلاعات بند ہیں",
   },
   hi: {
-    nCourses: "कोर्स", nWhy: "हमें क्यों चुनें", nHow: "कैसे जुड़ें", nFaq: "सवाल", login: "लॉग इन", apply: "दाखिला",
+    nCourses: "कोर्स", nWhy: "हमें क्यों चुनें", nHow: "कैसे जुड़ें", nFaq: "सवाल", login: "लॉग इन", portal: "मेरा पोर्टल", apply: "दाखिला",
     tag: "दाखिले जारी हैं", h1a: "भरोसे के साथ क़ुरआन पढ़ें,", h1b: "अपने घर से",
     heroP: "महिलाओं, बच्चियों और बच्चों के लिए अनुभवी शिक्षिका के साथ लाइव ऑनलाइन क्लास। छोटे ग्रुप, सही तजवीद और आपकी तिलावत पर सच्चा फ़ीडबैक।",
     cta1: "दाखिले के लिए आवेदन करें", cta2: "कोर्स और फ़ीस देखें", t1: "महिला शिक्षिका", t2: "हफ़्ते में 5 दिन", tFrom: "शुरू", perMonth: "/ माह", liveClass: "लाइव क्लास",
@@ -93,8 +93,13 @@ const D = {
 const Ctx = createContext(null);
 export const useT = () => useContext(Ctx);
 
+export const savedLang = () => {
+  const l = typeof localStorage === "undefined" ? null : localStorage.getItem("lang");
+  return D[l] ? l : "en";
+};
+
 export function LangProvider({ children }) {
-  const [lang, setLang] = useState(localStorage.getItem("lang") || "en");
+  const [lang, setLang] = useState(savedLang);
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ur" ? "rtl" : "ltr";

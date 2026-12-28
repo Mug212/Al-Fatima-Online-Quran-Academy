@@ -1,6 +1,7 @@
 import "dotenv/config";
 import fs from "fs";
 import path from "path";
+import crypto from "crypto";
 import { fileURLToPath } from "url";
 import express from "express";
 import cors from "cors";
@@ -27,13 +28,20 @@ import { sign, safeEq } from "./utils/razorpay.js";
 import { markPaid } from "./utils/payments.js";
 
 const app = express();
-// The site's own scripts plus Razorpay checkout and Google Fonts, which the React app loads
+const frontendDist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../academy-frontend/dist");
+const hasFrontend = fs.existsSync(path.join(frontendDist, "index.html"));
+// The built home page has one small inline script (language check). Allow exactly that script by its hash.
+const inlineHashes = hasFrontend
+  ? [...fs.readFileSync(path.join(frontendDist, "index.html"), "utf8").matchAll(/<script>([\s\S]*?)<\/script>/g)]
+      .map((m) => `'sha256-${crypto.createHash("sha256").update(m[1]).digest("base64")}'`)
+  : [];
+// The site's own scripts plus Razorpay checkout, which the React app loads
 app.use(helmet({
   contentSecurityPolicy: {
     directives: {
-      "script-src": ["'self'", "https://checkout.razorpay.com"],
-      "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
-      "font-src": ["'self'", "data:", "https://fonts.gstatic.com"],
+      "script-src": ["'self'", "https://checkout.razorpay.com", ...inlineHashes],
+      "style-src": ["'self'", "'unsafe-inline'"],
+      "font-src": ["'self'", "data:"],
       "frame-src": ["'self'", "https://api.razorpay.com", "https://checkout.razorpay.com"],
       "connect-src": ["'self'", "https://api.razorpay.com", "https://lumberjack.razorpay.com"],
       "img-src": ["'self'", "data:", "blob:", "https:"],
@@ -78,10 +86,16 @@ app.use("/api/push", push);
 
 // In production (for example on Render) the built React app is served from here too,
 // so the site and the API share one URL. Locally the Vite dev server serves it instead.
-const frontendDist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../academy-frontend/dist");
-if (fs.existsSync(frontendDist)) {
-  app.use(express.static(frontendDist));
-  app.get(/^(?!\/api(\/|$)).*/, (_q, r) => r.sendFile(path.join(frontendDist, "index.html")));
+if (hasFrontend) {
+  const shell = path.join(frontendDist, fs.existsSync(path.join(frontendDist, "app.html")) ? "app.html" : "index.html");
+  app.use(express.static(frontendDist, { setHeaders: (res, file) => {
+    // Files in assets/ have a content hash in their name, so browsers can keep them for good
+    if (file.includes(`${path.sep}assets${path.sep}`)) res.set("Cache-Control", "public, max-age=31536000, immutable");
+    else if (/\.(png|txt|xml|webmanifest)$/.test(file)) res.set("Cache-Control", "public, max-age=86400");
+    else res.set("Cache-Control", "no-cache");
+  } }));
+  // Page URLs get the app; a missing file (something.ext or /.well-known/...) is a real 404
+  app.get(/^(?!\/api(\/|$))(?!\/\.well-known\/)(?!.*\.[a-z0-9]+$).*/i, (_q, r) => r.set("Cache-Control", "no-cache").sendFile(shell));
 }
 
 app.use((_q, r) => r.status(404).json({ message: "Not found." }));

@@ -11,7 +11,7 @@ export function Overview() {
   const max = Math.max(1, ...d.history.map((h) => h.total));
   return (
     <>
-      <h2>Overview</h2>
+      <h1>Overview</h1>
       <div className="stats">
         <div className="stat"><small>Active students</small><b>{d.students}</b></div>
         <div className="stat"><small>Batches</small><b>{d.batches}</b></div>
@@ -20,7 +20,7 @@ export function Overview() {
         <div className="stat"><small>New admissions</small><b>{d.newAdmissions}</b></div>
       </div>
       <ReportMailer />
-      <div className="card"><h3>Fees collected, recent months</h3>
+      <div className="card"><h2>Fees collected, recent months</h2>
         {d.history.length === 0 ? <p className="note">No payments recorded yet.</p> : (
           <div className="bars">{d.history.map((h) => <div key={h._id} style={{ height: `${(h.total / max) * 100}%` }} title={inr(h.total)}><span>{h._id.slice(5)}</span></div>)}</div>
         )}
@@ -51,7 +51,7 @@ export function People() {
   const toggle = async (u) => { await api(`/users/${u._id}/active`, { method: "PATCH", body: { active: !u.active } }); reload(); };
   return (
     <>
-      <h2>People</h2>
+      <h1>People</h1>
       <div className="seg">{["student", "teacher", "parent"].map((r) => <button key={r} className={r === role ? "on" : ""} onClick={() => setRole(r)}>{r}s</button>)}</div>
       <form className="card grid" onSubmit={add}>
         <label>Name<input required value={f.name} onChange={set("name")} /></label>
@@ -69,7 +69,7 @@ export function People() {
         <Err e={e2} />
       </form>
       <Err e={err} />
-      <div className="card tw"><table><thead><tr><th>Name</th><th>Email</th>{role === "student" && <><th>Course</th><th>Batch</th></>}{role === "parent" && <th>Children</th>}<th></th></tr></thead>
+      <div className="card tw" tabIndex={0}><table><thead><tr><th>Name</th><th>Email</th>{role === "student" && <><th>Course</th><th>Batch</th></>}{role === "parent" && <th>Children</th>}<th><span className="sr">Actions</span></th></tr></thead>
         <tbody>{list?.map((u) => (
           <tr key={u._id} className={u.active ? "" : "off"}><td>{u.name}</td><td>{u.email}</td>
             {role === "student" && <><td>{u.course?.title}</td><td>{u.batch?.name}</td></>}
@@ -94,7 +94,7 @@ export function Batches() {
   };
   return (
     <>
-      <h2>Batches</h2>
+      <h1>Batches</h1>
       <form className="card grid" onSubmit={add}>
         <label>Batch name<input required value={f.name} onChange={set("name")} /></label>
         <label>Course<select required value={f.course} onChange={set("course")}><option value="">Select</option>{courses?.map((c) => <option key={c._id} value={c._id}>{c.title}</option>)}</select></label>
@@ -105,7 +105,7 @@ export function Batches() {
         <Err e={e2} />
       </form>
       <Err e={err} />
-      <div className="card tw"><table><thead><tr><th>Batch</th><th>Course</th><th>Teacher</th><th>Time</th></tr></thead>
+      <div className="card tw" tabIndex={0}><table><thead><tr><th>Batch</th><th>Course</th><th>Teacher</th><th>Time</th></tr></thead>
         <tbody>{list?.map((b) => <tr key={b._id}><td>{b.name}</td><td>{b.course?.title}</td><td>{b.teacher?.name}</td><td>{b.startTime}</td></tr>)}</tbody></table></div>
     </>
   );
@@ -124,12 +124,12 @@ export function Fees() {
   };
   return (
     <>
-      <h2>Fees</h2>
+      <h1>Fees</h1>
       <div className="row"><label>Month<input type="month" value={month} onChange={(e) => setMonth(e.target.value)} /></label>
         <button className="btn" onClick={gen}>Generate this month's fees</button>
         <button className="btn" onClick={emailAll}>Email reminders to all due</button></div>
       {note && <p className="note">{note}</p>}<Err e={err} />
-      <div className="card tw"><table><thead><tr><th>Student</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+      <div className="card tw" tabIndex={0}><table><thead><tr><th>Student</th><th>Amount</th><th>Status</th><th><span className="sr">Actions</span></th></tr></thead>
         <tbody>{list?.map((f) => (
           <tr key={f._id}><td>{f.student?.name}</td><td>{inr(f.amount)}</td><td><Pill s={f.status} /></td>
             <td className="acts">{f.status === "due" && <>
@@ -147,11 +147,11 @@ export function Admissions() {
   const set = async (id, status) => { await api(`/admissions/${id}`, { method: "PATCH", body: { status } }); reload(); };
   return (
     <>
-      <h2>Admissions inbox</h2><Err e={err} />
-      <div className="card tw"><table><thead><tr><th>Student</th><th>Age</th><th>Course</th><th>Phone</th><th>Trial class</th><th>Status</th></tr></thead>
+      <h1>Admissions inbox</h1><Err e={err} />
+      <div className="card tw" tabIndex={0}><table><thead><tr><th>Student</th><th>Age</th><th>Course</th><th>Phone</th><th>Trial class</th><th>Status</th></tr></thead>
         <tbody>{list?.map((a) => (
           <tr key={a._id}><td>{a.studentName}</td><td>{a.age}</td><td>{a.course}</td><td>{a.phone}</td><td>{a.trialDate ? `${a.trialDate} ${a.trialTime || ""}` : "-"}</td>
-            <td><select value={a.status} onChange={(e) => set(a._id, e.target.value)}>{["new", "contacted", "admitted", "rejected"].map((s) => <option key={s}>{s}</option>)}</select></td></tr>
+            <td><select aria-label={`Status, ${a.studentName}`} value={a.status} onChange={(e) => set(a._id, e.target.value)}>{["new", "contacted", "admitted", "rejected"].map((s) => <option key={s}>{s}</option>)}</select></td></tr>
         ))}</tbody></table>
         {list?.length === 0 && <p className="note">No requests yet.</p>}</div>
     </>
@@ -167,7 +167,7 @@ export function ReportMailer() {
     catch (x) { setNote(x.message); }
   };
   return (
-    <div className="card"><h3>Monthly progress reports</h3>
+    <div className="card"><h2>Monthly progress reports</h2>
       <div className="row"><label>Month<input type="month" value={month} onChange={(e) => setMonth(e.target.value)} /></label>
         <button className="btn" onClick={send}>Email reports to all students and parents</button></div>
       {note && <p className="note">{note}</p>}</div>

@@ -66,7 +66,7 @@ export function StudentHomework() {
   };
   return (
     <>
-      <h2>Homework</h2>
+      <h1>Homework</h1>
       {err && <p className="err">{err}</p>}
       {list?.length === 0 && <p className="note">No homework yet.</p>}
       {list?.map((h) => (
@@ -139,7 +139,7 @@ export function TeacherHomework() {
   const del = async (h) => { if (window.confirm(`Delete "${h.title}" and its recordings?`)) { await api(`/homework/${h._id}`, { method: "DELETE" }); setOpen(null); reload(); } };
   return (
     <>
-      <h2>Homework</h2>
+      <h1>Homework</h1>
       <div className="row"><label>Batch<select value={batch} onChange={(e) => { setBatch(e.target.value); setOpen(null); }}>
         {batches?.map((b) => <option key={b._id} value={b._id}>{b.name}</option>)}</select></label></div>
       <form className="card grid" onSubmit={add}>
@@ -151,7 +151,7 @@ export function TeacherHomework() {
         {e2 && <p className="err">{e2}</p>}
       </form>
       {err && <p className="err">{err}</p>}
-      <div className="card tw"><table><thead><tr><th>Homework</th><th>Due</th><th></th></tr></thead>
+      <div className="card tw" tabIndex={0}><table><thead><tr><th>Homework</th><th>Due</th><th><span className="sr">Actions</span></th></tr></thead>
         <tbody>{list?.map((h) => (
           <tr key={h._id}><td>{h.title}</td><td>{h.dueDate?.slice(0, 10)}</td>
             <td className="acts"><button className="link" onClick={() => setOpen(h)}>View recordings</button><button className="link" onClick={() => del(h)}>Delete</button></td></tr>

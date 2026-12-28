@@ -1,18 +1,28 @@
-import { useState } from "react";
-import { Routes, Route, Navigate, NavLink, Outlet } from "react-router-dom";
+import { lazy, Suspense, useState } from "react";
+import { Routes, Route, Navigate, NavLink, Link, Outlet } from "react-router-dom";
 import { useAuth } from "./auth.jsx";
 import { useT, LangSwitch } from "./i18n.jsx";
 import { NotifyButton } from "./notify.jsx";
 import Home from "./pages/Home.jsx";
-import Login from "./pages/Login.jsx";
-import { Overview, People, Batches, Fees, Admissions } from "./pages/admin.jsx";
-import { Attendance, Progress } from "./pages/teacher.jsx";
-import StudentHome from "./pages/student.jsx";
-import ParentHome from "./pages/parent.jsx";
-import { StudentHomework, TeacherHomework } from "./pages/homework.jsx";
-import { StudentRecordings, TeacherRecordings } from "./pages/recordings.jsx";
-import { StudentHifz, TeacherHifz } from "./pages/hifz.jsx";
-import { StudentQuizzes, TeacherQuizzes } from "./pages/quizzes.jsx";
+import { Logo } from "./ui.jsx";
+
+// Only the home page is in the first download. The login and dashboards load when they are opened.
+const page = (load, name) => lazy(() => load().then((m) => ({ default: m[name] })));
+const Login = lazy(() => import("./pages/Login.jsx"));
+const StudentHome = lazy(() => import("./pages/student.jsx"));
+const ParentHome = lazy(() => import("./pages/parent.jsx"));
+const admin = () => import("./pages/admin.jsx");
+const Overview = page(admin, "Overview"), People = page(admin, "People"), Batches = page(admin, "Batches"), Fees = page(admin, "Fees"), Admissions = page(admin, "Admissions");
+const teacher = () => import("./pages/teacher.jsx");
+const Attendance = page(teacher, "Attendance"), Progress = page(teacher, "Progress");
+const homework = () => import("./pages/homework.jsx");
+const StudentHomework = page(homework, "StudentHomework"), TeacherHomework = page(homework, "TeacherHomework");
+const recordings = () => import("./pages/recordings.jsx");
+const StudentRecordings = page(recordings, "StudentRecordings"), TeacherRecordings = page(recordings, "TeacherRecordings");
+const hifz = () => import("./pages/hifz.jsx");
+const StudentHifz = page(hifz, "StudentHifz"), TeacherHifz = page(hifz, "TeacherHifz");
+const quizzes = () => import("./pages/quizzes.jsx");
+const StudentQuizzes = page(quizzes, "StudentQuizzes"), TeacherQuizzes = page(quizzes, "TeacherQuizzes");
 
 const NAV = {
   admin: [["", "overview"], ["people", "people"], ["batches", "batches"], ["fees", "fees"], ["admissions", "admissions"], ["recordings", "recordings"]],
@@ -30,7 +40,7 @@ function Shell({ role }) {
     <div className="dash">
       <button className="dash-burger" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu((v) => !v)}><span /><span /><span /></button>
       <aside className={`side ${menu ? "open" : ""}`}>
-        <img className="side-logo" src="/logo.png" alt="Al Fatima Online Quran Academy" />
+        <Link className="side-home" to="/" aria-label="Al Fatima Academy, home"><Logo className="side-logo" /></Link>
         <h3>{t(role)}</h3>
         {NAV[role].map(([p, k]) => <NavLink key={p} end to={p ? `/${role}/${p}` : `/${role}`} className="tab" onClick={close}>{t(k)}</NavLink>)}
         <span className="grow" />
@@ -39,7 +49,7 @@ function Shell({ role }) {
         <small className="who">{user.name}</small>
         <button className="tab" onClick={() => { close(); logout(); }}>{t("logout")}</button>
       </aside>
-      <main className="main"><Outlet /></main>
+      <main className="main"><Suspense fallback={<p>Loading…</p>}><Outlet /></Suspense></main>
       {menu && <div className="dash-overlay" onClick={close} />}
     </div>
   );
@@ -55,7 +65,7 @@ function Guard({ role }) {
 
 export default function App() {
   return (
-    <Routes>
+    <Suspense fallback={null}><Routes>
       <Route path="/" element={<Home />} />
       <Route path="/login" element={<Login />} />
       <Route path="/admin" element={<Guard role="admin" />}>
@@ -85,6 +95,6 @@ export default function App() {
         <Route index element={<ParentHome />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+    </Routes></Suspense>
   );
 }

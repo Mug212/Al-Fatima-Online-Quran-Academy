@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../auth.jsx";
 import { useT, LangSwitch } from "../i18n.jsx";
+import { Logo } from "../ui.jsx";
 
 export default function Login() {
   const { login } = useAuth();
@@ -24,9 +25,10 @@ export default function Login() {
   const submit = (e) => { e.preventDefault(); setAccounts(null); go(); };
 
   return (
-    <div className="center">
+    <main className="center">
       <form className="card login" onSubmit={submit}>
-        <h2>{t("signIn")}</h2>
+        <Link to="/" className="login-logo" aria-label="Al Fatima Academy, home"><Logo /></Link>
+        <h1>{t("signIn")}</h1>
         <label>{t("email")}<input type="email" required value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} /></label>
         <label>{t("password")}<input type="password" required value={f.password} onChange={(e) => setF({ ...f, password: e.target.value })} /></label>
         <label className="chk"><input type="checkbox" checked={remember} onChange={(e) => setRemember(e.target.checked)} />{t("keep")}</label>
@@ -37,6 +39,6 @@ export default function Login() {
         <Link to="/" className="note">{t("back")}</Link>
         <LangSwitch />
       </form>
-    </div>
+    </main>
   );
 }

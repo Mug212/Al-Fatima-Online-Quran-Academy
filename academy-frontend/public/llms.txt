@@ -1,0 +1,13 @@
+# Al Fatima Online Quran Academy
+
+> Live online Quran and Tajweed classes for ladies, girls and children, taught by a female teacher in small groups or one-to-one.
+
+Classes run five days a week (Saturday and Sunday are off). Fees are paid monthly in advance. The site is available in English, Urdu and Hindi.
+
+## Pages
+
+- [Courses and monthly fees](https://al-fatima-academy.onrender.com/#courses): current courses and prices
+- [How to join](https://al-fatima-academy.onrender.com/#how): the steps to start
+- [Questions parents ask](https://al-fatima-academy.onrender.com/#faq): who can join, class days, fees and what is needed
+- [Apply for admission](https://al-fatima-academy.onrender.com/#join): admission form, with an optional trial class
+- [Student, parent and teacher login](https://al-fatima-academy.onrender.com/login): portal for enrolled families

@@ -7,7 +7,7 @@ export function StudentRecordings() {
   const [list, , err] = useLoad("/recordings");
   return (
     <>
-      <h2>Class recordings</h2>
+      <h1>Class recordings</h1>
       {err && <p className="err">{err}</p>}
       {list?.length === 0 && <p className="note">Recordings of your classes will appear here after each session.</p>}
       {list?.map((r) => (
@@ -37,7 +37,7 @@ export function TeacherRecordings() {
   const del = async (r) => { if (window.confirm(`Remove "${r.title}"?`)) { await api(`/recordings/${r._id}`, { method: "DELETE" }); reload(); } };
   return (
     <>
-      <h2>Class recordings</h2>
+      <h1>Class recordings</h1>
       <div className="row"><label>Batch<select value={batch} onChange={(e) => setBatch(e.target.value)}>
         {batches?.map((b) => <option key={b._id} value={b._id}>{b.name}</option>)}</select></label></div>
       <form className="card grid" onSubmit={add}>
@@ -50,7 +50,7 @@ export function TeacherRecordings() {
       </form>
       <p className="note">Paste a Google Drive, YouTube (unlisted) or Zoom cloud link. Students of this batch are emailed when you share it.</p>
       {err && <p className="err">{err}</p>}
-      <div className="card tw"><table><thead><tr><th>Date</th><th>Title</th><th></th></tr></thead>
+      <div className="card tw" tabIndex={0}><table><thead><tr><th>Date</th><th>Title</th><th><span className="sr">Actions</span></th></tr></thead>
         <tbody>{list?.map((r) => (
           <tr key={r._id}><td>{fmt(r.sessionDate)}</td><td>{r.title}</td>
             <td className="acts"><a className="link" href={r.url} target="_blank" rel="noopener noreferrer">Open</a><button className="link" onClick={() => del(r)}>Remove</button></td></tr>

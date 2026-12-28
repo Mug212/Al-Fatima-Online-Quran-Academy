@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /teacher
+Disallow: /student
+Disallow: /parent
+
+Sitemap: https://al-fatima-academy.onrender.com/sitemap.xml

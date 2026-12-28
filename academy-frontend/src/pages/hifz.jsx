@@ -7,13 +7,13 @@ export function HifzTable({ sid, limit = 30 }) {
   if (!list) return <p>Loading…</p>;
   if (!list.length) return <p className="note">No entries yet.</p>;
   return (
-    <div className="tw"><table><thead><tr><th>Date</th><th>Sabaq (new)</th><th>Sabqi (recent)</th><th>Manzil (old)</th><th>Teacher's note</th></tr></thead>
+    <div className="tw" tabIndex={0}><table><thead><tr><th>Date</th><th>Sabaq (new)</th><th>Sabqi (recent)</th><th>Manzil (old)</th><th>Teacher's note</th></tr></thead>
       <tbody>{list.slice(0, limit).map((x) => <tr key={x._id}><td>{x.date}</td><td>{x.sabaq}</td><td>{x.sabqi}</td><td>{x.manzil}</td><td>{x.remarks}</td></tr>)}</tbody></table></div>
   );
 }
 
 export function StudentHifz() {
-  return (<><h2>Daily log</h2><p className="note">Your daily Sabaq, Sabqi and Manzil, as recorded by your teacher.</p><div className="card"><HifzTable /></div></>);
+  return (<><h1>Daily log</h1><p className="note">Your daily Sabaq, Sabqi and Manzil, as recorded by your teacher.</p><div className="card"><HifzTable /></div></>);
 }
 
 export function TeacherHifz() {
@@ -35,7 +35,7 @@ export function TeacherHifz() {
   };
   return (
     <>
-      <h2>Daily log</h2>
+      <h1>Daily log</h1>
       <div className="row">
         <label>Batch<select value={batch} onChange={(e) => setBatch(e.target.value)}>{batches?.map((b) => <option key={b._id} value={b._id}>{b.name}</option>)}</select></label>
         <label>Student<select value={sid} onChange={(e) => setSid(e.target.value)}>{students.map((s) => <option key={s._id} value={s._id}>{s.name}</option>)}</select></label>

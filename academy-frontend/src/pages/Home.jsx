@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api, useLoad, inr } from "../api.js";
 import { useT, LangSwitch } from "../i18n.jsx";
+import { useAuth } from "../auth.jsx";
+import { Logo } from "../ui.jsx";
 
 const WA = import.meta.env.VITE_WHATSAPP || "919186355792";
 const FALLBACK = [
@@ -13,6 +15,8 @@ const six = [1, 2, 3, 4, 5, 6];
 
 export default function Home() {
   const { t } = useT();
+  const { user } = useAuth();
+  const portal = user ? [`/${user.role}`, t("portal")] : ["/login", t("login")];
   const [courses] = useLoad("/courses");
   const list = courses?.length ? courses : FALLBACK;
   const [f, setF] = useState({ studentName: "", age: "", course: "Tajweed Course", phone: "", trialDate: "", trialTime: "" });
@@ -42,29 +46,30 @@ export default function Home() {
   return (
     <div className="lp">
       <header className="lp-nav">
-        <a className="lp-logo" href="#top" onClick={() => setMenu(false)}><img className="lp-logo-img" src="/logo.png" alt="" /><b>Al Fatima Academy</b></a>
+        <Link className="lp-logo" to="/" aria-label="Al Fatima Academy, home" onClick={() => { setMenu(false); window.scrollTo(0, 0); }}><Logo className="lp-logo-img" /><b>Al Fatima Academy</b></Link>
         <nav className={menu ? "open" : ""} onClick={() => setMenu(false)}>
           <a href="#courses">{t("nCourses")}</a><a href="#why">{t("nWhy")}</a><a href="#how">{t("nHow")}</a><a href="#faq">{t("nFaq")}</a>
-          <Link className="lp-mob-login" to="/login">{t("login")}</Link>
+          <Link className="lp-mob-login" to={portal[0]}>{portal[1]}</Link>
         </nav>
         <div>
           <LangSwitch />
-          <Link className="lp-ghost" to="/login">{t("login")}</Link>
+          <Link className="lp-ghost" to={portal[0]}>{portal[1]}</Link>
           <a className="btn" href="#join">{t("apply")}</a>
           <button className="lp-burger" aria-label="Menu" aria-expanded={menu} onClick={() => setMenu((v) => !v)}><span /><span /><span /></button>
         </div>
       </header>
 
+      <main>
       <section className="lp-hero" id="top">
         <div className="lp-hero-in">
-          <div className="rv">
+          <div>
             <span className="lp-tag">{t("tag")}</span>
             <h1>{t("h1a")} <em>{t("h1b")}</em></h1>
             <p>{t("heroP")}</p>
             <div className="lp-cta"><a className="btn" href="#join">{t("cta1")}</a><a className="lp-line" href="#courses">{t("cta2")}</a></div>
             <ul className="lp-trust"><li>{t("t1")}</li><li>{t("t2")}</li><li>{t("tFrom")} <bdi dir="ltr">{inr(Math.min(...list.map((c) => c.monthlyFee)))}</bdi> {t("perMonth")}</li></ul>
           </div>
-          <div className="lp-live rv" aria-hidden="true">
+          <div className="lp-live" aria-hidden="true">
             <div className="lp-live-top"><span className="dot" />{t("liveClass")}<small>Quran with Tajweed</small></div>
             <p className="lp-ayah" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
             <div className="lp-wave">{Array.from({ length: 28 }).map((_, i) => <i key={i} style={{ animationDelay: `${i * 0.06}s` }} />)}</div>
@@ -90,7 +95,7 @@ export default function Home() {
       <section className="lp-sec alt" id="why">
         <div className="rv"><h2>{t("whyH")}</h2></div>
         <div className="lp-grid">
-          {six.map((i) => <div className="lp-feat rv" key={i} style={{ transitionDelay: `${i * 60}ms` }}><span>✦</span><h3>{t(`f${i}t`)}</h3><p>{t(`f${i}d`)}</p></div>)}
+          {six.map((i) => <div className="lp-feat rv" key={i} style={{ transitionDelay: `${i * 60}ms` }}><span aria-hidden="true">✦</span><h3>{t(`f${i}t`)}</h3><p>{t(`f${i}d`)}</p></div>)}
         </div>
       </section>
 
@@ -132,8 +137,10 @@ export default function Home() {
         </div>
       </section>
 
+      </main>
+
       <footer className="lp-foot"><b>Al Fatima Online Quran Academy</b><span>{t("foot1")}</span><Link to="/login">{t("footLogin")}</Link></footer>
-      <a className="lp-wa" href={wa} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">WhatsApp</a>
+      <aside aria-label="WhatsApp"><a className="lp-wa" href={wa} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp chat">WhatsApp</a></aside>
     </div>
   );
 }

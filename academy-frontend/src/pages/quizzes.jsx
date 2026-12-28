@@ -24,7 +24,7 @@ export function TeacherQuizzes() {
   const del = async (q) => { if (window.confirm(`Delete "${q.title}"?`)) { await api(`/quizzes/${q._id}`, { method: "DELETE" }); reload(); } };
   return (
     <>
-      <h2>Tajweed quizzes</h2>
+      <h1>Tajweed quizzes</h1>
       <form className="card" onSubmit={save}>
         <div className="grid">
           <label>Batch<select value={batch} onChange={(e) => setBatch(e.target.value)}>{batches?.map((b) => <option key={b._id} value={b._id}>{b.name}</option>)}</select></label>
@@ -49,7 +49,7 @@ export function TeacherQuizzes() {
         {msg && <p className="note">{msg}</p>}
       </form>
       {err && <p className="err">{err}</p>}
-      <div className="card tw"><table><thead><tr><th>Quiz</th><th>Batch</th><th>Questions</th><th></th></tr></thead>
+      <div className="card tw" tabIndex={0}><table><thead><tr><th>Quiz</th><th>Batch</th><th>Questions</th><th><span className="sr">Actions</span></th></tr></thead>
         <tbody>{list?.map((q) => <tr key={q._id}><td>{q.title}</td><td>{q.batch?.name}</td><td>{q.questions.length}</td><td><button className="link" onClick={() => del(q)}>Delete</button></td></tr>)}</tbody></table>
         {list?.length === 0 && <p className="note">No quizzes yet.</p>}</div>
     </>
@@ -73,7 +73,7 @@ export function StudentQuizzes() {
 
   if (active) return (
     <>
-      <h2>{active.title}</h2>
+      <h1>{active.title}</h1>
       {active.questions.map((q, i) => (
         <div className="card" key={i}>
           <p><b>{i + 1}. {q.q}</b></p>
@@ -95,7 +95,7 @@ export function StudentQuizzes() {
 
   return (
     <>
-      <h2>Quizzes</h2>
+      <h1>Quizzes</h1>
       {err && <p className="err">{err}</p>}
       {list?.length === 0 && <p className="note">No quizzes have been set for your batch yet.</p>}
       {list?.map((q) => (

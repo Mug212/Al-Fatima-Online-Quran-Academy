@@ -32,7 +32,7 @@ async function buildReport(sid, month) {
     month, name: s.name, course: s.course?.title, batch: s.batch?.name, present, total: att.length, para: s.currentPara, level: s.tajweedLevel,
     hifz, homework: subs.map((x) => ({ title: x.homework?.title || "Homework", grade: x.grade })),
     quizzes: quizzes.map((x) => ({ title: x.quizTitle, percent: x.percent, passed: x.passed })),
-    remarks: hifz.filter((x) => x.remarks).map((x) => `${x.date}: ${x.remarks}`), fee,
+    remarks: hifz.filter((x) => x.remarks).map((x) => ({ date: x.date, text: x.remarks })), fee,
   });
 }
 
