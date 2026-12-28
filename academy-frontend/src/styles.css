@@ -1,7 +1,7 @@
 :root{--bg:#f2f6f4;--surf:#fff;--ink:#12201f;--mute:#5b6e6b;--line:#d9e3df;--deep:#0f3d3a;--deep2:#17524d;--gold:#b98a24;--goldbg:#f6ecd2;--ok:#1f7a4d;--okbg:#dcf1e5;--bad:#b3402f;--badbg:#f8e1dc;color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--bg:#0c1816;--surf:#132623;--ink:#e6efec;--mute:#93a9a5;--line:#244039;--deep:#0a2a28;--gold:#e0b556;--goldbg:#3a2f12;--ok:#6fd3a0;--okbg:#17402d;--bad:#f09a8a;--badbg:#4a2019;color-scheme:dark}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
-h1,h2,h3{font-family:Amiri,Georgia,serif;margin:0;line-height:1.2}h2{font-size:30px;margin:0 0 14px}h3{font-size:21px;margin-bottom:8px}
+h1,h2,h3{font-family:Amiri,Georgia,serif;margin:0;line-height:1.2}h2{font-size:clamp(22px,4vw,30px);margin:0 0 14px}h3{font-size:21px;margin-bottom:8px}
 .top{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 16px}.top b{font:700 20px Amiri,serif}
 .wrap{max-width:1040px;margin:0 auto;padding:24px 16px}.center{min-height:100vh;display:grid;place-items:center;padding:16px}
 .hero{background:var(--deep);color:#fff;padding:56px 0 48px}.hero h1{font-size:clamp(30px,5vw,46px);max-width:14em}.hero p{max-width:34em;color:#cfe3de}
@@ -125,3 +125,13 @@ tbody tr:hover{background:color-mix(in srgb,var(--gold) 7%,transparent)}.next{ba
   .next h3{font-size:22px}
 }
 @media(max-width:420px){.lp-logo b{display:none}}
+
+/* ===== Admin panel polish (all devices) ===== */
+@media(max-width:720px){
+  .side{padding:12px;gap:8px;-webkit-overflow-scrolling:touch;margin-bottom:10px}
+  .tab{padding:10px 14px}
+  .card{padding:14px}
+  .tw th,.tw td{padding:8px 6px;font-size:13px}
+  .next{padding:16px}
+  .next h3{font-size:22px}
+}
